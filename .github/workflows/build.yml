@@ -1,4 +1,4 @@
-name: Build ElNino Autoloader
+name: Build XLR8 6thGear Awakened
 
 on:
   push:
@@ -33,8 +33,8 @@ jobs:
             exit 1
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=elnino-v$VERSION" >> "$GITHUB_OUTPUT"
-          echo "Detected version $VERSION (tag elnino-v$VERSION)"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Detected version $VERSION (tag v$VERSION)"
 
       - name: Run local tests
         run: make test
@@ -48,7 +48,7 @@ jobs:
           context: third_party/ps5-webkit-remote-loader
           file: third_party/ps5-webkit-remote-loader/Dockerfile.sdk
           load: true
-          tags: ps5-elnino-autoloader-sdk:latest
+          tags: ps5-6thgear-sdk:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -58,14 +58,14 @@ jobs:
           docker run --rm -u "$(id -u):$(id -g)" \
             -e BUILD_TYPE=stable \
             -v "$PWD":/src -w /src \
-            ps5-elnino-autoloader-sdk:latest make clean all
+            ps5-6thgear-sdk:latest make clean all
           ls -l installer.elf
           file installer.elf || true
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: eymenhuda-elninoautoloader
+          name: xlr8-6thgear-awakened
           path: installer.elf
           retention-days: 30
 
@@ -81,12 +81,12 @@ jobs:
             echo "Release $TAG already exists; bump WKAL_VERSION to publish a new release."
             exit 0
           fi
-          cp installer.elf eymenhuda-elninoautoloader.elf
+          cp installer.elf xlr8-6thgear-awakened.elf
           {
-            printf 'Offline ElNino WebKit autoloader installer for PS5 firmware 14.00-14.42.\n\n'
+            printf 'Offline XLR8 6thGear Awakened autoloader installer for PS5 firmware 14.00-14.42.\n\n'
             python3 tools/release_notes.py "$VERSION"
           } > release-notes.md
           gh release create "$TAG" \
-            --title "ElNino eymenhuda's Fork v$VERSION" \
+            --title "XLR8 6thGear Awakened v$VERSION" \
             --notes-file release-notes.md \
-            eymenhuda-elninoautoloader.elf
+            xlr8-6thgear-awakened.elf

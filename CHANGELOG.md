@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2.0.0] - 2026-12-27
+
+### Changed
+* Rebranded as **XLR8 6thGear Awakened** (XLR8-branded build of the ElNino
+  autoloader fork). Homescreen app title, installer/loader page titles and
+  headings, workflow and release naming updated; the exploit chain is
+  unchanged.
+* New XLR8 homescreen icon (`icon0.png` / `project-logo.png`) and a
+  purple/yellow theme for the loader page (`styles.css`) and installer page.
+* New title ID `XLRA00001` (was `ELNA00001`) so the app installs as its own
+  homescreen tile and does not overwrite the ElNino fork build.
+* Release asset renamed to `xlr8-6thgear-awakened.elf`; release tag scheme
+  is now `v<version>`.
+
 ## [v1.0.7] - 2026-12-27
 
 ### Changed

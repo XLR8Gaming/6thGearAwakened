@@ -1,29 +1,31 @@
-# ElNino eymenhuda's Fork Autoloader
+# XLR8 6thGear Awakened
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support%20my%20work-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/eymenhuda)
+An XLR8-branded build of the offline PS5 WebKit autoloader — a reskin of
+eymenhuda's ElNino autoloader fork. The exploit chain is unchanged; XLR8
+provides the homescreen icon, theme and packaging.
 
 An offline homescreen autoloader for PS5 firmware **14.00 - 14.42**, combining:
 
 - **[ElNino](https://github.com/BreadJS/elnino)** - [eymenhuda's fork](https://github.com/eymenhuda/elnino) as the WebKit + kernel exploit chain, and
 - **[ps5-webkit-autoloader](https://github.com/itsPLK/ps5-webkit-autoloader)** as the installer / AppCache framing.
 
-The ElNino page is embedded inside the installer ELF, cached by the PS5 browser (AppCache), and installed on the homescreen as **ElNino eymenhuda's Fork**. Launching the app runs the whole ElNino jailbreak from the local cache - **no PC, DNS or web server required**.
+The ElNino page is embedded inside the installer ELF, cached by the PS5 browser (AppCache), and installed on the homescreen as **XLR8 6thGear Awakened**. Launching the app runs the whole ElNino jailbreak from the local cache - **no PC, DNS or web server required**.
 
 After the jailbreak succeeds and elfldr is listening on `127.0.0.1:9021`, the page hands off to the bundled **ps5-unified-autoloader** payload (`/data/elnino_autoloader/autoload.elf`), which either runs your `autoload.txt` list or opens the embedded **Payload Manager**.
 
 ## Download
 
-- Release page: [elnino-v1.0.7](https://github.com/eymenhuda/elnino-autoloader/releases/tag/elnino-v1.0.7)
-- Installer ELF: [`eymenhuda-elninoautoloader.elf`](https://github.com/eymenhuda/elnino-autoloader/releases/download/elnino-v1.0.7/eymenhuda-elninoautoloader.elf)
+- Release page: [v2.0.0](https://github.com/XLR8Gaming/6thGearAwakened/releases/tag/v2.0.0)
+- Installer ELF: [`xlr8-6thgear-awakened.elf`](https://github.com/XLR8Gaming/6thGearAwakened/releases/download/v2.0.0/xlr8-6thgear-awakened.elf)
 
 ## Features
 
 - **Firmware 14.00 - 14.42** support (14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42 offsets/calibrations bundled).
 - **Fully offline chain**: the ElNino page is embedded in the installer, verified by AppCache, and served from the local cache afterwards. Cache-busting query strings and the remote `breadjs.github.io` fallback were removed so offline loading always hits the cache.
 - **Faster boot**: the chain scripts load in parallel with ordered execution, the minified `boot.fast.min.js` bundle is embedded instead of the full source, unused helper modules are no longer loaded, and the waits use the proven v1.0.6-safe defaults (`wait=1`, `copywait=1`, `spin=2`, FontRanges yield/stage 10 ms); faster values remain opt-in through URL overrides.
-- **Homescreen app** named **ElNino eymenhuda's Fork**, with the project's `project-logo.png` as its icon (512x512) and the installer page logo.
+- **Homescreen app** named **XLR8 6thGear Awakened**, with the project's `project-logo.png` as its icon (512x512) and the installer page logo.
 - **Fully offline payload handoff**: the installer writes the bundled unified autoloader + Payload Manager v0.6.6 to `/data/elnino_autoloader/autoload.elf`; after the chain succeeds the page passes it to elfldr with a local `file:/` URI. It runs `ps5_autoloader/autoload.txt` if present, otherwise launches the Payload Manager.
-- **Self-contained installer**: exposes the cached page over `127.0.0.1:18183`, serves `/install` and shuts down after installing. Uses title ID `ELNA00001` so it does not collide with the upstream Wobkot autoloader app.
+- **Self-contained installer**: exposes the cached page over `127.0.0.1:18183`, serves `/install` and shuts down after installing. Uses title ID `XLRA00001` so it does not collide with the upstream Wobkot autoloader app.
 - **Diagnostics without required parameters**: sensible defaults work out of the box; optional URL switches are listed below.
 - **No Wobkot / Relapse dependency**: only the lean ElNino page files are staged into the installer.
 
@@ -31,10 +33,10 @@ After the jailbreak succeeds and elfldr is listening on `127.0.0.1:9021`, the pa
 
 While the console is already jailbroken (Payload Manager / elfldr running):
 
-1. Send `eymenhuda-elninoautoloader.elf` to the PS5 via elfldr or Payload Manager.
-2. The browser opens and caches the ElNino page; the **ElNino eymenhuda's Fork** app is added to the homescreen and the installer exits by itself.
+1. Send `xlr8-6thgear-awakened.elf` to the PS5 via elfldr or Payload Manager.
+2. The browser opens and caches the ElNino page; the **XLR8 6thGear Awakened** app is added to the homescreen and the installer exits by itself.
 3. Reboot the PS5 once.
-4. Launch **ElNino eymenhuda's Fork** from the homescreen. The ElNino chain runs automatically; when it finishes, the autoloader payload starts.
+4. Launch **XLR8 6thGear Awakened** from the homescreen. The ElNino chain runs automatically; when it finishes, the autoloader payload starts.
 
 If an exploit attempt fails, fully power-cycle the PS5 (standby/restart is not enough) before trying again.
 
@@ -83,7 +85,7 @@ ElNino's own timing/tuning switches are also documented in the [ElNino fork READ
 - **v1.0.3:** switched the embedded payload from Payload Manager NG to the original **Payload Manager v0.6.6**, rebuilt with the PS5 Payload SDK (`dfcd88c`, firmware 1.00-14.42) and a minimal monochrome UI.
 - **v1.0.2:** embedded the unified autoloader and installed it to `/data/elnino_autoloader/autoload.elf`; the page now uses `file:/` handoff, fully offline.
 - **v1.0.1:** updated `frontend/elnino` with upstream ElNino 14.42 support by BreadJS (offsets `14.42.js`, boot/FontRanges `14.40 || 14.42` branches, commits `3a15add` and `d5c21ce`).
-- **v1.0.0:** replaced the Wobkot/Relapse `frontend/autoloader` page with the self-contained **ElNino** frontend under `frontend/elnino/` (own WebKit/kernel chain, bundled `elfldr.elf`, offsets/calibrations for 14.00-14.42), renamed the app to **ElNino eymenhuda's Fork** (title ID `ELNA00001`, process name `elna.elf`), rewrote the installer page and pointer page for 14.00-14.42, and added the offline fallback-free ElNino page casing (fixed AppCache paths, no cache-busting query strings).
+- **v1.0.0:** replaced the Wobkot/Relapse `frontend/autoloader` page with the self-contained **ElNino** frontend under `frontend/elnino/` (own WebKit/kernel chain, bundled `elfldr.elf`, offsets/calibrations for 14.00-14.42), renamed the app to **XLR8 6thGear Awakened** (title ID `XLRA00001`, process name `elna.elf`), rewrote the installer page and pointer page for 14.00-14.42, and added the offline fallback-free ElNino page casing (fixed AppCache paths, no cache-busting query strings).
 - Installer port moved from 18181 to `18183` to avoid a stale PS5-LiteJB AppCache; earlier builds used 18182.
 
 ## Repository layout
@@ -109,11 +111,11 @@ assets/                     param.json.template, committed icon0.png / icon.ico 
 No local Docker is required. Every push to `main`, pull request and manual dispatch runs **GitHub Actions - Build ElNino Autoloader**, which:
 
 1. checks out the repository with submodules (`third_party/ps5-webkit-remote-loader` supplies the shared installer helpers and SDK Dockerfile),
-2. reads the version from `WKAL_VERSION` in `include/wkali.h` (`elnino-v<version>` tag),
+2. reads the version from `WKAL_VERSION` in `include/wkali.h` (`v<version>` tag),
 3. runs the local test suites (`make test`, Python 3 + Node.js),
 4. builds the SDK Docker image (with GitHub Actions layer cache) and runs `make clean all` (`BUILD_TYPE=stable`),
 5. uploads `installer.elf` as a build artifact,
-6. on `main`, if the `elnino-v<version>` release does not exist yet, publishes `eymenhuda-elninoautoloader.elf` to it with release notes taken from the matching `CHANGELOG.md` section.
+6. on `main`, if the `v<version>` release does not exist yet, publishes `xlr8-6thgear-awakened.elf` to it with release notes taken from the matching `CHANGELOG.md` section.
 
 Pull requests never publish a release. To publish a new version, bump `WKAL_VERSION`, add a matching `## [v<version>]` section to `CHANGELOG.md` and push to `main`; pushes that do not change the version leave the existing release untouched.
 
@@ -138,6 +140,7 @@ If this autoloader saved you time or helped you out, you can buy me a coffee. It
 ## Credits
 
 - **BreadJS**, **Ascend**, **GK1899** - ElNino
+- **XLR8Gaming** - XLR8 6thGear Awakened branding, icon and reskin
 - **eymenhuda** - ElNino fork (speed/timing tuning, autoloader integration) and this autoloader
 - **itsPLK** - ps5-webkit-autoloader, ps5-unified-autoloader, ps5-elfldr
 - **ufm42, soniciso1, john-tornblom** and contributors - upstream WebKit / Relapse / SDK work
